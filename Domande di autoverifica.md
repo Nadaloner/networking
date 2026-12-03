@@ -188,6 +188,50 @@ tags: [RetiDiCalcolatori/quiz]
 > [!question]- Qual è la soluzione ai limiti dello Stop and Wait su canali con banda × ritardo grande?
 > I protocolli a finestra scorrevole (sliding window, es. Go-Back-N e Selective Repeat), che permettono di avere più frame in viaggio prima di ricevere gli ACK.
 
+## Protocolli data-link — [[Protocolli data-link (HDLC e PPP)]]
+
+> [!question]- Quali funzioni svolge HDLC?
+> Framing con bit stuffing, rilevazione errori con CRC, controllo di flusso e recupero errori con sliding window e piggybacking, indirizzamento dei frame a livello data-link.
+
+> [!question]- Applica il bit stuffing alla sequenza 01111110.
+> Dopo cinque 1 consecutivi si inserisce uno 0: si trasmette 011111010. Il ricevente rimuove lo 0 che segue cinque 1.
+
+> [!question]- Che differenza c'è tra bit stuffing e byte stuffing? Chi usa cosa?
+> HDLC è orientato al bit e inserisce uno 0 dopo cinque 1; PPP è orientato al byte e sostituisce i byte speciali (0x7E, 0x7D) con il byte di escape 0x7D seguito dal byte originale XOR 0x20.
+
+> [!question]- Elenca i campi del frame PPP con le loro dimensioni.
+> Flag (1 B) · Address (1 B, 11111111) · Control (1 B, 00000011) · Protocol (1–2 B) · Payload (variabile, default ≤ 1500 B) · Checksum (2–4 B, CRC) · Flag (1 B).
+
+> [!question]- Perché si dice che PPP fa error detection ma non error recovery?
+> Il checksum CRC permette solo di accorgersi che il frame è corrotto e scartarlo: non ci sono numeri di sequenza né ACK (Control fisso), quindi il recupero è lasciato ai livelli superiori.
+
+> [!question]- Perché PPP mantiene i campi Address e Control se hanno valore fisso?
+> Per compatibilità con il formato HDLC; essendo costanti, LCP può negoziarne l'omissione per risparmiare 2 byte per frame.
+
+> [!question]- Che differenza c'è tra LCP e NCP?
+> LCP gestisce il collegamento (apertura, negoziazione opzioni, test, chiusura); NCP è una famiglia di protocolli, uno per ogni protocollo di rete trasportato, che configura il livello rete (es. IPCP assegna l'indirizzo IP).
+
+> [!question]- Come si interpreta il primo bit del campo Protocol di PPP?
+> 1 → protocolli di negoziazione/configurazione (LCP, NCP); 0 → protocolli di livello rete che trasportano i dati (es. IPv4 0x0021).
+
+> [!question]- Quanti e quali sono i pacchetti LCP?
+> 11: 4 di configurazione (Configure-Request/Ack/Nak/Reject), 2 di terminazione, 2 di rifiuto (Code-Reject, Protocol-Reject), 2 di echo (Request/Reply), 1 di test (Discard-Request).
+
+> [!question]- Differenza tra Configure-Nak e Configure-Reject?
+> Nak: le opzioni sono riconosciute ma alcuni valori non vanno bene, e si propongono valori alternativi. Reject: le opzioni non sono riconosciute o non sono negoziabili.
+
+> [!question]- A cosa servono Echo-Request e Discard-Request?
+> Echo: il peer rimanda indietro il frame, per verificare e misurare la qualità del collegamento. Discard: il peer lo scarta senza fare nulla; serve come primo test della linea e per scoprire loop.
+
+> [!question]- Conviene usare frame lunghi o corti? Dipende da cosa?
+> Su canali affidabili frame lunghi (fino all'MTU) per ammortizzare l'header; su canali rumorosi frame corti, perché un frame lungo ha più probabilità di errore e la ritrasmissione costa di più.
+
+> [!question]- Perché l'MTU tipico di PPPoE è 1492 byte?
+> Ethernet ha MTU 1500 B; l'header PPPoE occupa 6 B e il campo Protocol di PPP 2 B: 1500 − 6 − 2 = 1492.
+
+> [!question]- Perché "su un canale affidabile basta alzare l'MTU" è falso?
+> Perché PPP viene incapsulato in altri protocolli (Ethernet, ATM): il suo MTU è vincolato dall'MTU di tutti i protocolli che lo trasportano lungo il percorso.
+
 ## Collegamenti
 - [[Reti di Calcolatori|torna all'indice]]
 - [[Glossario e formulario]]

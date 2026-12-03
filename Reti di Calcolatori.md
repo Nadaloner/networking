@@ -19,6 +19,7 @@ timeline
     21-22 Ottobre : Fibra ottica, multiplexing, TV digitale, switching, telefonia mobile
     19 Novembre : Correzione errori (Reed-Solomon, CRC, LDPC)
     20 Novembre : Livello data-link, Stop and Wait, piggybacking
+    26 Novembre : Protocolli data-link — HDLC, PPP, LCP/NCP, MTU
 ```
 
 ## 🗂️ Mappa dei concetti
@@ -46,6 +47,8 @@ graph TD
 
     I --> I1[Correzione errori]
     I --> I2[Controllo di flusso]
+    I --> I3[HDLC e PPP]
+    I3 -.-> E1
 ```
 
 ## 📚 Note per argomento
@@ -72,6 +75,7 @@ graph TD
 ### Livello data-link
 - [[Codici di correzione errori (Reed-Solomon, CRC, LDPC)]] — RS, ripetizione, limite di Shannon, LDPC, CRC
 - [[Livello data-link (controllo di flusso, Stop and Wait)]] — controllo di flusso, ACK, timeout, piggybacking
+- [[Protocolli data-link (HDLC e PPP)]] — bit/byte stuffing, frame PPP, LCP/NCP, MTU, PPPoE/PPPoA
 
 ### Strumenti per lo studio
 - [[Glossario e formulario]] — tutte le formule e i termini chiave in un posto
@@ -86,3 +90,4 @@ graph TD
 5. Per instradare l'informazione servono strategie di **switching** ([[Switching (Circuit, Message, Packet)]]).
 6. I satelliti sono un caso particolare di mezzo trasmissivo con i suoi limiti di potenza/distanza/latenza ([[Satelliti (LEO, MEO, GEO)]]), e tornano anche nella TV ([[Televisione digitale e satellitare]]).
 7. Sopra il livello fisico, il **data-link** rende il collegamento affidabile: rileva/corregge gli errori ([[Codici di correzione errori (Reed-Solomon, CRC, LDPC)]]) e regola il flusso con ACK e timeout ([[Livello data-link (controllo di flusso, Stop and Wait)]]).
+8. Questi meccanismi si ritrovano in **protocolli reali**: HDLC (completo, orientato al bit) e PPP (snello, orientato al byte, usato per l'accesso a Internet via PPPoE/PPPoA sulle linee ADSL) ([[Protocolli data-link (HDLC e PPP)]]).

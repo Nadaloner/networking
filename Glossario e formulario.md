@@ -27,6 +27,8 @@ tags: [RetiDiCalcolatori/glossario]
 | code rate $= k/n$ | frazione di bit utili in un codeword | ↑ |
 | $U = T_{frame}/(T_{frame}+RTT)$ | efficienza Stop and Wait | [[Livello data-link (controllo di flusso, Stop and Wait)]] |
 | bandwidth × RTT | bit "in volo" sul canale | [[Livello data-link (controllo di flusso, Stop and Wait)]] |
+| $P_{ok} = (1-p)^L$ | probabilità che un frame di L bit arrivi integro | [[Protocolli data-link (HDLC e PPP)]] |
+| $1500 - 6 - 2 = 1492$ B | MTU tipico di PPPoE | ↑ |
 | $S\cdot T = 0$, $S\cdot S = 1$, $S\cdot(-S)=-1$ | ortogonalità dei codici CDMA | [[Telefonia mobile — 0G, 1G, 2G e CDMA]] |
 
 ## Tabella orbite satellitari
@@ -61,6 +63,8 @@ tags: [RetiDiCalcolatori/glossario]
 - **A-GPS** — Assisted GPS: la rete cellulare aiuta il primo aggancio ai satelliti
 - **ARQ** — Automatic Repeat reQuest: rilevazione + ritrasmissione su timeout
 - **ASK/FSK/PSK** — modulazioni base per ampiezza/frequenza/fase, vedi [[Dal telefono al modem (modulazione ASK, FSK, PSK, QAM)]]
+- **Bit stuffing** — inserimento di uno 0 dopo cinque 1 consecutivi per non simulare il flag (HDLC)
+- **Byte stuffing** — escape `0x7D` + XOR `0x20` sui byte speciali (PPP)
 - **Baud rate** — simboli al secondo
 - **Bit rate** — bit al secondo
 - **CDMA** — accesso multiplo a divisione di codice, vedi [[Telefonia mobile — 0G, 1G, 2G e CDMA]]
@@ -72,18 +76,24 @@ tags: [RetiDiCalcolatori/glossario]
 - **Footprint** — area coperta dal cono di segnale di un satellite
 - **Framing** — delimitazione dei frame nel flusso di bit (flag + bit/byte stuffing)
 - **FTTC/FTTB/FTTH** — fibra fino all'armadietto / al piano / a casa, vedi [[DSL, ADSL, VDSL e fibra ottica (FTTC, FTTB, FTTH)]]
+- **HDLC** — High-level Data Link Control (IBM): bit stuffing, CRC, sliding window, indirizzamento, vedi [[Protocolli data-link (HDLC e PPP)]]
 - **Hamming** — codice di correzione che lavora sui singoli bit
 - **Handoff / Handover** — passaggio di una chiamata da una cella/satellite a un altro
 - **IMSI / Ki / SRES** — identificativi e segreti della SIM per l'autenticazione
 - **ITU** — ente che assegna le posizioni orbitali GEO
+- **LCP** — Link Control Protocol: apre, configura, testa e chiude il collegamento PPP (11 pacchetti)
 - **LDPC** — Low Density Parity Check, codice vicino al limite di Shannon, decoding lento
 - **Local loop** — ultimo miglio, collegamento casa↔centrale, spesso ancora analogico
 - **MAHO** — Mobile Assisted HandOff, l'handoff deciso dal telefono (da 2G)
+- **MTU** — Maximum Transmission Unit, dimensione massima del payload di un frame
+- **NCP** — Network Control Protocol: configura il protocollo di rete trasportato da PPP (es. IPCP)
 - **Near-far problem** — in CDMA, un telefono vicino "copre" quelli lontani
 - **OFDM** — FDM ortogonale, combatte gli echi nel digitale terrestre
 - **PCM** — Pulse Code Modulation, digitalizzazione della voce (8000 campioni/s × 8 bit)
 - **Piggybacking** — ACK attaccato ai dati in uscita invece che inviato da solo
 - **PON** — Passive Optical Network, fibra senza ripetitori attivi
+- **PPP** — Point-to-Point Protocol: byte stuffing, CRC solo per rilevare, nessun recupero
+- **PPPoE / PPPoA** — PPP incapsulato su Ethernet / su ATM (ADSL)
 - **PSTN** — Public Switched Telephone Network
 - **Rain fade** — attenuazione del segnale satellitare per pioggia/neve (banda Ka)
 - **Reed-Solomon (RS)** — codice polinomiale su simboli/byte, ottimo per burst ed erasures (CD, DVB, QR, NASA)

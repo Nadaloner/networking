@@ -143,4 +143,5 @@ Indica **quanti bit "stanno nel tubo"** contemporaneamente, cioè quanti bit il 
 - [[Codici di correzione errori (Reed-Solomon, CRC, LDPC)]] — CRC e FEC usati dal data-link
 - [[Switching (Circuit, Message, Packet)]]
 - [[Satelliti (LEO, MEO, GEO)]] — il caso peggiore per lo Stop and Wait
+- [[Protocolli data-link (HDLC e PPP)]] — i protocolli reali che usano questi meccanismi
 - [[Glossario e formulario]]
